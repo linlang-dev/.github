@@ -1,41 +1,35 @@
+[![The Lin mascot writing code above an alpine lake](https://raw.githubusercontent.com/linlang-dev/.github/main/profile/lakeside.webp)](https://linlang-dev.github.io/lin/)
+
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/linlang-dev/lin/main/site/assets/mascot.svg" alt="Lin Mascot" width="96" />
+# The Lin language
 
-# Lin Programming Language
+**[Try Lin](https://linlang-dev.github.io/lin/#playground)** · **[Install](https://linlang-dev.github.io/lin/guide/#getting-started/install)** · [Guide](https://linlang-dev.github.io/lin/guide/) · [API](https://linlang-dev.github.io/lin/docs/) · [Spec](https://linlang-dev.github.io/lin/spec/)
 
-**One clean language, across the entire native stack.**
-
-[**Website & Playground**](https://linlang-dev.github.io/lin/) · [**User Guide**](https://linlang-dev.github.io/lin/guide/) · [**API Docs**](https://linlang-dev.github.io/lin/docs/) · [**Packages**](https://linlang-dev.github.io/packages/) · [**Awesome Lin**](https://github.com/lin-community/awesome-lin) · [**Releases**](https://github.com/linlang-dev/lin/releases)
+Lin is self-hosted. Cross-compile native apps without an external C compiler or linker.<br>Lin 已完成自举。交叉编译原生应用无需外部 C 编译器或链接器。
 
 </div>
 
----
+## First build · 快速上手
 
-## About Lin
+Run the demo locally, test it, then build a JavaScript module from the same source.<br>先在本机运行示例和测试，再把同一份源码编译成 JavaScript 模块。
 
-**Lin** is a fast-compiling, ergonomic, general-purpose native programming language — **100% self-hosted in Lin** with zero external `gcc`, `clang`, NDK, Xcode, or system linker required.
+```sh
+lin init demo
+cd demo
+lin run .
+lin test
+lin build . --target js
+```
 
-- **Zero-Toolchain Cross-Compilation**: A single binary builds executables, shared libraries (`--shared`), and static libraries (`--static`) for **22 targets** — Windows, Linux (default zero-libc static ELF64), macOS, FreeBSD, Android, OpenHarmony, iOS, WASM32, ES Module JS, RISC-V 32/64, and ARM Cortex-M.
-- **Ergonomic & Concurrent**: Value semantics with concurrent tri-color GC, `?T` / `T ! E`, exhaustive `match`, generics, source generators, and work-stealing M:N coroutines with `Channel` / `select` and async `IOCP` / `epoll` / `kqueue`.
-- **Zero-JIT Hybrid Hot Update**: Opt in per package via `--hot-update` to ship ABI-verified, KB-sized `.lbc` delta patches for games and interactive apps.
-- **Explicit Low-Level Escape Hatch**: Drop into `unsafe`, `@NoGC`, `pin`, `@Extern`, `@Embed`, and `bare` mode whenever deterministic hot paths, FFI, or MCU firmware are needed.
+[Targets](https://linlang-dev.github.io/lin/guide/#cli-packages/cross-compile) · [Examples](https://github.com/linlang-dev/lin/tree/main/examples) · [Showcase](https://linlang-dev.github.io/lin/showcase/)
 
-**Lin** 是一门编译快、心智简洁、已完成纯 Lin 自举的全栈原生编程语言。无需安装外部 C 编译器或链接器，单个二进制即可交叉编译至 22 个目标平台，覆盖桌面、零 libc 后端、移动与 Web（WASM32 / JS）、可热更新游戏客户端以及裸机嵌入式。
+## Inside Lin · 源码导航
 
-## Official Repositories
+- **[Lin](https://github.com/linlang-dev/lin)** · [Compiler](https://github.com/linlang-dev/lin/tree/main/compiler) · [Runtime](https://github.com/linlang-dev/lin/tree/main/runtime) · [core](https://github.com/linlang-dev/lin/tree/main/core) · [std](https://github.com/linlang-dev/lin/tree/main/std)
+- **[Index](https://github.com/linlang-dev/packages)** · [Find packages](https://linlang-dev.github.io/packages/) · [Publish](https://github.com/linlang-dev/packages#publish-a-library)
+- **[Community](https://github.com/lin-community)** · [Awesome Lin](https://github.com/lin-community/awesome-lin) · QQ 群 `344360090`
 
-| Repository | Description |
-| :--- | :--- |
-| [**`linlang-dev/lin`**](https://github.com/linlang-dev/lin) | Self-hosted compiler, runtime, `core` & `std` libraries, CLI toolchain (`build`/`test`/`bench`/`fmt`/`doc`/`lsp`), VS Code extension, and website. |
-| [**`linlang-dev/packages`**](https://github.com/linlang-dev/packages) | Official static package registry powering `lin search`, `lin info`, `lin add`, and `lin publish`. |
+[Contribute](https://github.com/linlang-dev/lin/blob/main/CONTRIBUTING.md) · [贡献指南](https://github.com/linlang-dev/lin/blob/main/CONTRIBUTING.zh-CN.md) · [VS Code](https://github.com/linlang-dev/lin/tree/main/editors/vscode) · [Releases](https://github.com/linlang-dev/lin/releases/latest)
 
-## Community & Ecosystem
-
-- [**`lin-community`**](https://github.com/lin-community) — Community-maintained packages, bindings, tools, and shared stewardship.
-- [**`awesome-lin`**](https://github.com/lin-community/awesome-lin) — Curated ecosystem directory, showcase projects, and industry-wide *Are We Ready Yet?* matrix.
-- **QQ Group**: `344360090`
-
----
-
-*Licensed under Apache-2.0 unless noted otherwise. Please see our [Code of Conduct](https://github.com/linlang-dev/.github/blob/main/CODE_OF_CONDUCT.md) and [Security Policy](https://github.com/linlang-dev/.github/blob/main/SECURITY.md).*
+[Code of conduct](https://github.com/linlang-dev/.github/blob/main/CODE_OF_CONDUCT.md) · [Security](https://github.com/linlang-dev/.github/blob/main/SECURITY.md) · [Apache-2.0](https://github.com/linlang-dev/lin/blob/main/LICENSE)
